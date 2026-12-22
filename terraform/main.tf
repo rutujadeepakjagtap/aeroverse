@@ -69,6 +69,11 @@ resource "aws_instance" "aeroverse_ec2" {
 
   vpc_security_group_ids = [aws_security_group.aeroverse_sg.id]
 
+  root_block_device {
+    volume_size = 20
+    volume_type = "gp3"
+  }
+
   tags = {
     Name = "AeroVerse-Instance"
   }

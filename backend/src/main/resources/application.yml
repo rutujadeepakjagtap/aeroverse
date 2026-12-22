@@ -9,13 +9,12 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
-    database-platform: org.hibernate.dialect.MySQL8Dialect
     hibernate:
       ddl-auto: update
-    show-sql: false
+    show-sql: true
     properties:
       hibernate:
-        format_sql: false
+        format_sql: true
 
 server:
   port: 8080
@@ -29,5 +28,6 @@ logging:
   level:
     root: INFO
     com.aeroverse.backend: DEBUG
-    org.springframework.web: INFO
-    org.hibernate.SQL: ERROR
+    org.springframework.web: DEBUG
+    org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+    org.hibernate.SQL: DEBUG

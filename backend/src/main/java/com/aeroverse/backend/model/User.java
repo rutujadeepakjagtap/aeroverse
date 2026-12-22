@@ -35,6 +35,7 @@ public class User implements UserDetails {
     private Role role;
     
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private Passenger passengerProfile;
 
     @Override
